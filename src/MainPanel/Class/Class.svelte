@@ -221,7 +221,7 @@
                         {/if}
                     </div>
                 </a>
-                <a href="#instructor" class="instructorRow">
+                <a href={typeof item.instructor.numRatings !== "number" ? "#" : `#instructor`} class="instructorRow">
                     <div class="instructorLeft">
                         <div class="icon">
                             <School></School>
@@ -649,7 +649,6 @@
         flex-shrink: 0;
         overflow: hidden;
         height: fit-content;
-        padding-bottom: 100px;
     }
 
     aside iframe {
@@ -685,6 +684,7 @@
         border-top-right-radius: 4px;
         border-bottom-right-radius: 8px !important;
         border-bottom-left-radius: 8px !important;
+        width: calc(100% - 20px);
     }
     a {
         width: 100%;

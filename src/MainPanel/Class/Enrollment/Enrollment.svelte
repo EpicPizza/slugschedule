@@ -24,8 +24,7 @@
     $: {
         const live = $db ? $db.classes.find((c) => c.number === number) : null;
         avail = live?.availability ?? item?.availability ?? availability ?? {};
-        color = avail.status === ClassStatus.Closed ? "var(--closed)" :
-            avail.status === ClassStatus.Waitlist ? "var(--waitlist)" : "white";
+        color = avail.status === ClassStatus.Closed || avail.status === ClassStatus.Waitlist ? "transparent" : "white";
     }
 
     let chartView: "all" | "30d" | "7d" | "3d" | "1d" = "all";
@@ -259,13 +258,28 @@
     <div class="quickLook">
         <div class="bar">
             <div class="fill" style={`background-color: ${color}; width: ${avail.enrolled / avail.capacity * 100}%`} />
-            <div class="fill" style={`background-color: var(--waitlist-dark); width: ${avail.waitlist / avail.waitlistCapacity * 100}%`} />
         </div>
-        {#if avail.capacity === 0}
-        <span>Temp. Closed ({avail.enrolled}/{avail.capacity})</span>
-        {:else}
-        <span>{Math.round(avail.enrolled / avail.capacity * 100)}% full ({avail.enrolled}/{avail.capacity})</span>
-        {/if}
+        <ClassStatusIcon status={availability.status} />
+        <div>
+            <div class="main">
+                {#if avail.capacity === 0}
+                    <span>Temp. Closed ({avail.enrolled}/{avail.capacity})</span>
+                {:else}
+                    <span>{Math.round(avail.enrolled / avail.capacity * 100)}% full ({avail.enrolled}/{avail.capacity})</span>
+                {/if}
+            </div>
+            <div class="note">
+                {#if availability.status === ClassStatus.Closed}
+                    Closed
+                {:else if availability.capacity <= availability.enrolled || availability.status === ClassStatus.Waitlist}
+                    <span><RollingNumber number={availability.waitlist} /> waitlisted</span>
+                {:else if availability.capacity - availability.enrolled === 1}
+                    One spot remaining!
+                {:else}
+                    <span><RollingNumber number={availability.capacity - availability.enrolled} /> spots remaining</span>
+                {/if}
+            </div>
+        </div>
     </div>
 {/if}
 <div class="enrollment">
@@ -352,9 +366,24 @@
     .quickLook {
         background-color: #0000002d;
         border-radius: 8px 8px 4px 4px;
-        padding: 5px 20px 12px 20px;
+        padding: 12px 20px 12px 20px;
         margin-bottom: 4px;
         margin-top: 10px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 15px;
+    }
+    .quickLook .main {
+        font-size: 1.8em;
+        font-weight: 800;
+        margin: 0px;
+        color: white;
+    }
+    .quickLook .note {
+        font-size: 1.1em;
     }
     .enrollment {
         display: flex;
@@ -448,14 +477,15 @@
         flex-shrink: 0;
     }
     .bar {
-        position: relative;
-        width: 100%;
-        height: 10px;
-        background-color: #777;
+        position: absolute;
+        width: 100%;    
+        height: 100%;
+        left: 0;
+        top: 0;
         border-radius: 5px;
-        margin-top: 14px;
-        margin-bottom: 4px;
         overflow: hidden;
+        opacity: 0.15;
+        pointer-events: none;
     }
     .fill {
         position: absolute;

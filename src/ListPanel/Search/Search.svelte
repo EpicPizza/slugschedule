@@ -5,10 +5,22 @@
     import Close from "svelte-material-icons/Close.svelte";
     import Magnify from "svelte-material-icons/Magnify.svelte";
     import Account from "svelte-material-icons/Account.svelte";
+    import FilterMultipleOutline from "svelte-material-icons/FilterMultipleOutline.svelte";
+    import FilterMultiple from "svelte-material-icons/FilterMultiple.svelte";
     import ClassStatusIcon from '../../assets/ClassStatusIcon.svelte';
     import DateChecker from '../../assets/DateChecker.svelte';
+    import Restart from "svelte-material-icons/Restart.svelte";
+    import DayChip from '../../Chips/DayChip.svelte';
+    import DepartmentChip from '../../Chips/DepartmentChip.svelte';
+    import GraduateChip from '../../Chips/GraduateChip.svelte';
+    import OnlineChip from '../../Chips/OnlineChip.svelte';
+    import SortChip from '../../Chips/SortChip.svelte';
+    import StatusChip from '../../Chips/StatusChip.svelte';
+    import TimeChip from '../../Chips/TimeChip.svelte';
+    import GEChip from '../../Chips/GEChip.svelte';
 
     let searchElem;
+    let searchOuterElem;
     let focused = false;
     export let onSearchClicked = (item) => {};
 
@@ -17,8 +29,9 @@
         threshold: 0.3
     });
 
-    let focus = (e) => { focused = true; e.stopPropagation(); }
+    let focus = (e) => { focused = true; tags = false; e.stopPropagation(); }
     let unfocus = (e) => { focused = false; searchElem.value = ""; results = null; e.stopPropagation(); }
+    let tags = false;
 
     let results = null;
     let timeout = null;
@@ -49,11 +62,39 @@
         }
     }
 
+    $: filtered = Object.values($listMode === "smart" ? {} : $searchFilters[$listMode]).some((v) => v instanceof Array ? v.length : v !== null);
+
+    function resetFilters() {
+        $searchFilters[$listMode].department = [];
+        $searchFilters[$listMode].instructionMode = [];
+        $searchFilters[$listMode].status = [];
+        $searchFilters[$listMode].ges = [];
+        $searchFilters[$listMode].undergraduate = null;
+        $searchFilters[$listMode].days = [];
+        $searchFilters[$listMode].startTime = null;
+        $searchFilters[$listMode].endTime = null;
+        $searchFilters[$listMode].searchResults = null;
+        $searchFilters[$listMode].sortMode = null;
+    }
+
+    $: filteredCount = Object.keys($searchFilters[$listMode]).reduce((count, key) => {
+        if (key === "searchResults" || key === "sortMode") return count;
+        
+        return count + ($searchFilters[$listMode][key] instanceof Array ? 
+            $searchFilters[$listMode][key].length : 
+            ($searchFilters[$listMode][key] !== null ? 1 : 0));
+    }, 0);
+
     function focusClass(item, e) {
         focused = false;
         onSearchClicked(item);
         $focusedClass = item;
         e.stopPropagation();
+    }
+
+    function handleOutsideInteraction(e: Event) {
+        if (searchOuterElem && e.composedPath().includes(searchOuterElem)) return;
+        focused = false;
     }
 
     $: if (focused) {
@@ -62,7 +103,7 @@
 </script>
 
 <div class="spacer">
-    <div class="searchOuter" class:focused={focused}>
+    <div class="searchOuter" class:focused={focused} bind:this={searchOuterElem}>
         <div class="search" on:click={focus} on:focus={focus} on:keypress={focus} aria-label="Search classes" role="searchbox" tabindex="0">
             {#if focused}
                 <button on:click={unfocus} on:keypress={unfocus}>
@@ -77,8 +118,32 @@
                     <Close size="1.5em" />
                 </button>
             {/if}
+            {#if filteredCount > 0}
+                <button class="filtered" on:click={(e) => { if(!focused || !tags) { focused = true; tags = true; } else { unfocus(e); } e.stopPropagation()}} on:keypress={(e) => {focused = true; tags = true; e.stopPropagation()}}>
+                    {filteredCount}    
+                    <FilterMultiple size="1.5em" />
+                </button>
+            {:else}
+                <button style="margin-left: 10px;" on:click={(e) => {focused = true; tags = true; e.stopPropagation()}} on:keypress={(e) => {focused = true; tags = true; e.stopPropagation()}}>
+                    <FilterMultipleOutline size="1.5em" />
+                </button>
+            {/if}
         </div>
-        {#if results !== null && focused}
+        {#if tags && focused}
+            <div class="chipShelf">
+                <DepartmentChip />
+                <OnlineChip />
+                <StatusChip />
+                <GEChip />
+                <GraduateChip />
+                <DayChip />
+                <TimeChip />
+                <SortChip />
+                {#if filtered}
+                    <button class="chip" on:click={resetFilters}><Restart size="1.5em" /></button>
+                {/if}
+            </div>
+        {:else if results !== null && focused}
             <div class="results">
                 {#each results as result}
                 <div class="resultItem" role="link" tabindex="0" on:click={focusClass.bind(null, result.item)} on:keypress={focusClass.bind(null, result.item)}>
@@ -107,7 +172,7 @@
     </div>
 </div>
 
-<svelte:body on:click={() => focused = false} on:keypress={() => focused = false} />
+<svelte:body on:click|capture={handleOutsideInteraction} on:keypress|capture={handleOutsideInteraction} />
 
 <style>
     .spacer {
@@ -141,6 +206,7 @@
 
         display: flex;
         flex-direction: row;
+        align-items: center;
         border-bottom-color: transparent;
         transition: border-bottom-color 0.2s ease-in-out;
     }
@@ -186,9 +252,9 @@
         border: none;
         outline: none;
         padding: 0;
-        flex-grow: 1;
+        flex: 1;
+        min-width: 0;
         margin-left: 10px;
-        outline: none;
     }
     .search button {
         background-color: transparent;
@@ -196,6 +262,7 @@
         padding: 0;
         color: unset;
         line-height: 0;
+        flex-shrink: 0;
     }
     .search button:focus:not(:focus-visible) {
         outline: none;
@@ -213,7 +280,7 @@
     }
     .results::-webkit-scrollbar {
         width: 5px;
-    }w
+    }
     .results::-webkit-scrollbar-track {
         background-color: transparent;
     }
@@ -223,6 +290,25 @@
     .searchOuter.focused .search {
         border-radius: 0px;
         border-bottom: 1px solid #999;
+    }
+    .chipShelf {
+        display: flex;
+        flex-direction: row;
+        gap: 7px;
+        padding: 0 0 10px 10px;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+    .filtered {
+        background-color: var(--gray-900) !important;
+        color: white !important;
+        border-radius: 100px;
+        padding: 5px 10px 5px 12.5px !important;
+        margin: -5px -10px -5px 5px !important;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-weight: bold;
     }
     @media screen and (max-width: 1000px) {
         .searchOuter.focused {

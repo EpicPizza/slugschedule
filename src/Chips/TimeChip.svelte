@@ -2,9 +2,36 @@
     import MenuDown from "svelte-material-icons/MenuDown.svelte";
     import { listMode, searchFilters } from "../mainStore";
     import { formatFilterTime } from "../meetingInfo";
+    import { tick } from "svelte";
     import { fly } from "svelte/transition";
 
     let open = false;
+    let chipElem;
+    let top = 0;
+    let left = 0;
+
+    function updateMenuPosition() {
+        if (!chipElem) return;
+        const bounds = chipElem.getBoundingClientRect();
+        top = bounds.bottom + 2;
+
+        if (window.innerWidth <= 1000) {
+            left = 0;
+        } else {
+            const menuWidth = 246;
+            const containerBounds = chipElem.closest(".searchOuter")?.getBoundingClientRect();
+            const minLeft = containerBounds ? containerBounds.left + 10 : 10;
+            const maxRight = containerBounds ? containerBounds.right - 10 : window.innerWidth - 10;
+            left = Math.max(minLeft, Math.min(bounds.left, maxRight - menuWidth));
+        }
+    }
+
+    $: if (open) {
+        startTime;
+        endTime;
+        updateMenuPosition();
+        tick().then(updateMenuPosition);
+    }
 
     const timeOptions = [
         { label: "Any time", value: null },
@@ -59,6 +86,7 @@
 </script>
 
 <div
+    bind:this={chipElem}
     class="chip timeFilter"
     class:active={startTime !== null || endTime !== null}
 >
@@ -75,7 +103,7 @@
     </button>
 
     {#if open}
-        <div class="options" transition:fly={{duration: 100, y: -50}}>
+        <div class="options" style={`top: ${top}px; left: ${left}px;`} transition:fly={{duration: 100, y: -50}}>
             <label>
                 Starts after
                 <select value={startTime === null ? "" : startTime} on:change={(e) => updateTimeFilter("startTime", e.currentTarget.value)}>
@@ -100,6 +128,7 @@
 </div>
 
 <svelte:body on:click={clickOut} />
+<svelte:window on:resize={() => { if (open) updateMenuPosition(); }} />
 
 <style>
     .chip {
@@ -130,12 +159,11 @@
         outline: none;
     }
     .options {
-        position: absolute;
-        z-index: 10;
+        position: fixed;
+        z-index: 30;
         background-color: #222;
-        width: 220px;
-        top: calc(100% + 2px);
-        left: 0;
+        box-sizing: border-box;
+        width: 246px;
         padding: 12px;
         border-radius: 5px;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
@@ -144,6 +172,7 @@
         flex-direction: column;
         gap: 10px;
         border: 1px solid #777;
+        color: white;
     }
     label {
         display: flex;
@@ -161,11 +190,7 @@
     }
     @media screen and (max-width: 1000px) {
         .options {
-            position: fixed;
-            left: 0;
-            top: unset;
-            transform: translateY(10px);
-            width: calc(100% - 24px);
+            width: 100%;
         }
     }
 </style>

@@ -128,9 +128,9 @@
     <div class="topBar">
       <div class="header" title={`${code} - ${item.name}`}>
         <h3>
-          {code}
-          <div style="display: inline-block; width: 4px; height: 4px; background-color: #ccc; border-radius: 50%; margin: 0 2px;"></div>
-          {item.instructor.name}
+          <span class="code">{code}</span>
+          <span class="dot"></span>
+          <span class="instructor" title={item.instructor.name}>{item.instructor.name}</span>
           {#if item.instructor.id && item.instructor.id !== "-1" && item.instructor.numRatings > 0}
             <div
               class="rmpScore"
@@ -268,9 +268,13 @@
     font-weight: normal;
     margin: 0;
     margin-left: 5px;
-    flex-grow: 1;
+    flex: 1;
+    min-width: 0;
     padding: 7px 0px 7px 0px;
     line-height: 1.25; /* fallback */
+  }
+  .topBar .roundBtn {
+    flex-shrink: 0;
   }
   .header h2 {
     margin: 0;
@@ -278,6 +282,7 @@
     font-weight: 800;
     overflow: hidden;
     text-overflow: ellipsis;
+    overflow-wrap: break-word;
     margin-top: 5px;
   }
   .header h3 {
@@ -287,6 +292,26 @@
     display: flex;
     align-items: center;
     gap: 4px;
+    min-width: 0;
+  }
+  .header h3 .code {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header h3 .dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background-color: #ccc;
+    border-radius: 50%;
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+  .header h3 .instructor {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .body {
     flex-grow: 1;
@@ -310,6 +335,7 @@
   .rmpScore {
     padding: 1.5px 2px;
     font-size: 0.8rem;
+    flex-shrink: 0;
   }
   :global(.rmpScore) {
     padding: 2px 5px;

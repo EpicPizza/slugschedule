@@ -25,8 +25,8 @@
   --gray-50: oklch(98.5% 0.002 247.839);
   --gray-100: oklch(96.7% 0.003 264.542);
   --gray-200: oklch(92.8% 0.006 264.531);
-  --gray-300: oklch(87.2% 0.01 258.338);
-  --gray-400: oklch(70.7% 0.022 261.325);
+  --gray-300: oklch(82.032% 0.00009 271.152);
+  --gray-400: oklch(75.402% 0.00009 271.152);
   --gray-500: oklch(51.005% 0.00343 264.649);
   --gray-600: oklch(39.676% 0.00433 248.177);
   --gray-700: oklch(33.246% 0.00758 264.506);
@@ -68,17 +68,22 @@ h1 {
 }
 
 .chip {
-  border: 2px solid grey;
-  padding: 5px;
-  border-radius: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
   font-size: unset;
   position: relative;
   cursor: pointer;
   user-select: none;
+  background-color: var(--gray-300);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 3px;
+  color: black;
 }
 .chip.active {
-  border-color: var(--primary);
-  background-color: #8d6a00;
+  background-color: #f8cb37;
+  color: black;
 }
 
 .roundBtn {

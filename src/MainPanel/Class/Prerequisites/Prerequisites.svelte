@@ -11,7 +11,7 @@
 
     export let content = "";
 
-    let showOriginal: boolean = false;
+    let showOriginal: boolean = true;
     let init: boolean = false;
 
     $: init && localStorage.setItem("show-original-prereqs", showOriginal ? "true" : "false");
@@ -31,11 +31,7 @@
                 <AsteriskCircleOutline></AsteriskCircleOutline>
             </div>
             <p class="text">Prerequisites</p>
-        </div>
-
-        <div class="section originalInfo">
-            <InformationOutline size="24px"></InformationOutline>
-            <p>Showing original prerequisites. <button on:click={() => { showOriginal = !showOriginal; }}>show expanded prerequisites</button></p>
+            <button on:click={() => { showOriginal = !showOriginal; }}>show expanded prerequisites</button>
         </div>
 
         <div class="section originalPrereqs sectionRichText">
@@ -80,32 +76,20 @@
         position: relative;
     }
 
-    .originalInfo {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 8px 4px 4px 8px;
-        background-color: #0000002d;
-        border-radius: 8px;
-        margin-bottom: 3px;
-        border-radius: 8px 8px 4px 4px !important;
-    }
-
-    .originalInfo button {
+    .sectionTitle button {
         background: none !important;
         border: none !important;
         margin: 0;
         padding: 0;
         text-decoration: underline;
         color: inherit;
+        margin-left: auto;
+        font-size: 12px;
+        opacity: 0.8;
     }
 
     .originalPrereqs {
         border-radius: 4px 4px 8px 8px !important;
-    }
-
-    .originalInfo p {
-        margin: 0;
     }
 
     .expandedAlert {

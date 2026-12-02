@@ -1,6 +1,8 @@
 <script lang="ts">
     import MenuDown from "svelte-material-icons/MenuDown.svelte";
     import Check from "svelte-material-icons/Check.svelte";
+    import Close from "svelte-material-icons/Close.svelte";
+    import { tick } from "svelte";
     import { fly } from "svelte/transition";
 
     export let options = {};
@@ -11,7 +13,6 @@
     export let onChange = (value: string[]) => {};
 
     function selectOption(option) {
-
         if (multiple) {
             if (value.includes(option)) {
                 value = value.filter(v => v !== option);
@@ -31,14 +32,30 @@
 
     let chipElem;
     let height = 0;
+    let top = 0;
+    let left = 0;
 
-    $: {
-        if (open) {
-            let bounds = chipElem.getBoundingClientRect();
+    function updateMenuPosition() {
+        if (!chipElem) return;
+        const bounds = chipElem.getBoundingClientRect();
+        top = bounds.bottom + 2;
+        height = Math.max(120, Math.min(500, window.innerHeight - top - 10));
 
-            // get the height of the options menu by checking the bounds
-            height = Math.min(500, window.innerHeight - bounds.bottom - 10);
+        if (window.innerWidth <= 1000) {
+            left = 0;
+        } else {
+            const menuWidth = 300;
+            const containerBounds = chipElem.closest(".searchOuter")?.getBoundingClientRect();
+            const minLeft = containerBounds ? containerBounds.left + 10 : 10;
+            const maxRight = containerBounds ? containerBounds.right - 10 : window.innerWidth - 10;
+            left = Math.max(minLeft, Math.min(bounds.left, maxRight - menuWidth));
         }
+    }
+
+    $: if (open) {
+        value;
+        updateMenuPosition();
+        tick().then(updateMenuPosition);
     }
 
     let open = false;
@@ -58,33 +75,28 @@
     }
 
     $: chipLabel = displayValue ?
-        displayValue(value, label, options) :
-        value.length === 0 ?
-        label :
-        value.length === 1 ?
-        value[0] :
-        `${value.length} selected`;
+        displayValue(value, label, options) : label + (value.length != 0 ? (" (" + (value.length === 1 ? value[0] : `${value.length}`) + ")") : "");
 </script>
 
 <div
     role="button"
     tabindex="0"
     bind:this={chipElem}
-    class="chip {label.replaceAll(".", "")}"
+    class="chip {value.length > 0 ? 'main' : ''} {label.replaceAll(".", "")}"
     class:active={value.length}
     style={minWidth ? `min-width: ${minWidth};` : ""}
     on:click={toggle}
     on:keypress={toggle}
 >
     {chipLabel}
-    <span style={open ? "transform: rotate(180deg)" : ""}>
-        <MenuDown />
+    <span class="arrow" style={open ? "transform: rotate(180deg)" : ""}>
+        <MenuDown size="1.25rem" />
     </span>
     {#if open}
     <div
         role="listbox"
         tabindex={-1}
-        style={`max-height: ${height}px`}
+        style={`max-height: ${height}px; top: ${top}px; left: ${left}px;`}
         transition:fly={{duration: 100, y: -50}}
         class="options"
         on:click={(e) => e.stopPropagation()}
@@ -99,23 +111,53 @@
     </div>
     {/if}
 </div>
+{#if value.length > 0}
+    <div
+        role="button"
+        tabindex="0"
+        class="chip clear"
+        class:active={value.length}
+        style={minWidth ? `min-width: ${minWidth};` : ""}
+        on:click={() => {value = []; onChange(value);}}
+        on:keypress={() => {value = []; onChange(value);}}
+    >
+        <Close size=1.1rem />
+    </div>
+{/if}
 
 <svelte:body on:click={clickOut} />
+<svelte:window on:resize={() => { if (open) updateMenuPosition(); }} />
 
 <style>
     .options {
-        position: absolute;
-        z-index: 10;
+        position: fixed;
+        z-index: 30;
         background-color: #222;
         box-sizing: border-box;
         width: 300px;
-        top: calc(100% + 2px);
-        left: 0;
         max-height: 500px;
         overflow-y: auto;
         border-radius: 5px;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
         border: 1px solid #777;
+        color: white;
+    }
+    .main {
+        margin-right: -5px;
+        border-radius: 8px 4px 4px 8px;
+    }
+    .clear {
+        border-radius: 4px 8px 8px 4px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        padding: 0px;
+        padding-right: 2px;
+    }
+    .arrow {
+        margin-right: -2px;
     }
     .options::-webkit-scrollbar-thumb {
         background-color: #333;
@@ -150,10 +192,6 @@
     }
     @media screen and (max-width: 1000px) {
         .options {
-            position: fixed;
-            left: 0;
-            top: unset;
-            transform: translateY(10px);
             width: 100%;
         }
     }
