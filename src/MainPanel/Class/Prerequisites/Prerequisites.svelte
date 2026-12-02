@@ -89,7 +89,7 @@
     }
 
     .originalPrereqs {
-        border-radius: 4px 4px 8px 8px !important;
+        border-radius: 8px !important;
     }
 
     .expandedAlert {

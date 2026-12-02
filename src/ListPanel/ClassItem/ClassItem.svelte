@@ -127,23 +127,7 @@
   >
     <div class="topBar">
       <div class="header" title={`${code} - ${item.name}`}>
-        <h3>
-          <span class="code">{code}</span>
-          <span class="dot"></span>
-          <span class="instructor" title={item.instructor.name}>{item.instructor.name}</span>
-          {#if item.instructor.id && item.instructor.id !== "-1" && item.instructor.numRatings > 0}
-            <div
-              class="rmpScore"
-              style={`background-color: ${rmpScoreColor(item.instructor.avgRating)}`}
-            >
-              {item.instructor.avgRating.toFixed(1)}
-            </div>
-            <div class="rmpScore" style={`background-color: #aaa`}>
-              {item.instructor.avgDifficulty.toFixed(1)}
-            </div>
-          {/if}
-        </h3>
-        <h2>{item.name}</h2>
+        <h2><span style="font-weight: 800;">{code}</span> {item.name}</h2>
       </div>
       <button
         aria-label={$listMode === "scheduler"
@@ -197,6 +181,21 @@
           </div>
         </div>
       {/if}
+      <div>
+        <Account />
+        <span class="instructor" title={item.instructor.name}>{item.instructor.name}</span>
+          {#if item.instructor.id && item.instructor.id !== "-1" && item.instructor.numRatings > 0}
+            <div
+              class="rmpScore"
+              style={`background-color: ${rmpScoreColor(item.instructor.avgRating)}`}
+            >
+              {item.instructor.avgRating.toFixed(1)}
+            </div>
+            <div class="rmpScore" style={`background-color: #aaa`}>
+              {item.instructor.avgDifficulty.toFixed(1)}
+            </div>
+          {/if}
+      </div>
     </div>
     {#if detectTerm() === $db.term}
       <ClassAllocation availability={item.availability} />
@@ -279,39 +278,17 @@
   .header h2 {
     margin: 0;
     font-size: 1.2rem;
-    font-weight: 800;
+    font-weight: 400;
     overflow: hidden;
     text-overflow: ellipsis;
     overflow-wrap: break-word;
-    margin-top: 5px;
-  }
-  .header h3 {
-    margin: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 0;
-  }
-  .header h3 .code {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .header h3 .dot {
-    display: inline-block;
-    width: 4px;
-    height: 4px;
-    background-color: #ccc;
-    border-radius: 50%;
-    margin: 0 2px;
-    flex-shrink: 0;
-  }
-  .header h3 .instructor {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    margin-top: 0px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    line-height: 1.25; /* fallback */
+    max-height: 3;
   }
   .body {
     flex-grow: 1;
