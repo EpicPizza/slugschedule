@@ -245,14 +245,14 @@
     }
 </script>
 
-<div class="sectionTitle" class:small={!large}>
-    {#if large}
+{#if large}
+    <div class="sectionTitle">
         <div class="icon">
             <ChartBox></ChartBox>
         </div>
         <p id=enrollment class="text">Enrollment {$db.term !== detectTerm() ? "over time" : ""}</p>
-    {/if}
-</div>
+    </div>
+{/if}
 
 {#if large}
     <div class="quickLook">
@@ -348,9 +348,6 @@
         margin-top: 16px;
         margin-bottom: 4px;
     }
-    .sectionTitle.small {
-        margin-top: -15px;
-    }
     .sectionTitle .icon {
         display: flex;
         align-items: center;
@@ -404,7 +401,7 @@
         padding: 8px 20px 0px 20px;
     }
     .enrollment .chart.small {
-        padding: 0px 0px 0px 0px;
+        padding: 8px 0px 0px 0px;
         background-color: transparent;
     }
     .enrollment .chart .chartInner {

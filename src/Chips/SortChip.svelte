@@ -34,6 +34,9 @@
                 case "Availability":
                     filters[$listMode].sortMode = {value, fn: (a, b) => (b.availability.capacity - b.availability.enrolled) - (a.availability.capacity - a.availability.enrolled) };
                     break;
+                default:
+                    filters[$listMode].sortMode = null;
+                    break;
             }
             return filters;
         })

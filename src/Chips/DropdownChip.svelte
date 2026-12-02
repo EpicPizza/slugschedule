@@ -78,57 +78,63 @@
         displayValue(value, label, options) : label + (value.length != 0 ? (" (" + (value.length === 1 ? value[0] : `${value.length}`) + ")") : "");
 </script>
 
-<div
-    role="button"
-    tabindex="0"
-    bind:this={chipElem}
-    class="chip {value.length > 0 ? 'main' : ''} {label.replaceAll(".", "")}"
-    class:active={value.length}
-    style={minWidth ? `min-width: ${minWidth};` : ""}
-    on:click={toggle}
-    on:keypress={toggle}
->
-    {chipLabel}
-    <span class="arrow" style={open ? "transform: rotate(180deg)" : ""}>
-        <MenuDown size="1.25rem" />
-    </span>
-    {#if open}
-    <div
-        role="listbox"
-        tabindex={-1}
-        style={`max-height: ${height}px; top: ${top}px; left: ${left}px;`}
-        transition:fly={{duration: 100, y: -50}}
-        class="options"
-        on:click={(e) => e.stopPropagation()}
-        on:keypress={(e) => e.stopPropagation()}
-    >
-        {#each Object.keys(options) as option}
-            <div class="option" role="option" tabindex="0" aria-selected={value.includes(option)} class:selected={value.includes(option)} on:click={selectOption.bind(null, option)} on:keypress={selectOption.bind(null, option)}>
-                <Check />
-                {options[option]}
-            </div>
-        {/each}
-    </div>
-    {/if}
-</div>
-{#if value.length > 0}
+<div class="chipContainer">
     <div
         role="button"
         tabindex="0"
-        class="chip clear"
+        bind:this={chipElem}
+        class="chip {value.length > 0 ? 'main' : ''} {label.replaceAll(".", "")}"
         class:active={value.length}
         style={minWidth ? `min-width: ${minWidth};` : ""}
-        on:click={() => {value = []; onChange(value);}}
-        on:keypress={() => {value = []; onChange(value);}}
+        on:click={toggle}
+        on:keypress={toggle}
     >
-        <Close size=1.1rem />
+        {chipLabel}
+        <span class="arrow" style={open ? "transform: rotate(180deg)" : ""}>
+            <MenuDown size="1.25rem" />
+        </span>
+        {#if open}
+        <div
+            role="listbox"
+            tabindex={-1}
+            style={`max-height: ${height}px; top: ${top}px; left: ${left}px;`}
+            transition:fly={{duration: 100, y: -50}}
+            class="options"
+            on:click={(e) => e.stopPropagation()}
+            on:keypress={(e) => e.stopPropagation()}
+        >
+            {#each Object.keys(options) as option}
+                <div class="option" role="option" tabindex="0" aria-selected={value.includes(option)} class:selected={value.includes(option)} on:click={selectOption.bind(null, option)} on:keypress={selectOption.bind(null, option)}>
+                    <Check />
+                    {options[option]}
+                </div>
+            {/each}
+        </div>
+        {/if}
     </div>
-{/if}
+    {#if value.length > 0}
+        <div
+            role="button"
+            tabindex="0"
+            class="chip clear"
+            class:active={value.length}
+            style={minWidth ? `min-width: ${minWidth};` : ""}
+            on:click={() => { value = []; onChange(value);}}
+            on:keypress={() => {value = []; onChange(value);}}
+        >
+            <Close size=1.1rem />
+        </div>
+    {/if}
+</div>
 
 <svelte:body on:click={clickOut} />
 <svelte:window on:resize={() => { if (open) updateMenuPosition(); }} />
 
 <style>
+    .chipContainer {
+        display: flex;
+        gap: 8px;
+    }
     .options {
         position: fixed;
         z-index: 30;

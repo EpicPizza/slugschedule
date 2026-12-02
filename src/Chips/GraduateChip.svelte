@@ -9,24 +9,14 @@
 
     function onChange(value) {
         searchFilters.update((filters) => {
-            filters[$listMode].undergraduate = value.includes("Undergrad");
+            filters[$listMode].undergraduate = value.length === 0 ? null : value.includes("Undergrad");
             return filters;
         })
     }
 
-    let values = $searchFilters[$listMode].undergraduate !== null ?
-        $searchFilters[$listMode].undergraduate ? ["Undergrad"] :
-        ["Grad"] :
+    $: values = $searchFilters[$listMode].undergraduate !== null ?
+        ($searchFilters[$listMode].undergraduate ? ["Undergrad"] : ["Grad"]) :
         [];
-
-    const clearValues = () => {
-        values = [];
-    }
-    $: {
-        if ($searchFilters[$listMode].undergraduate === null) {
-            clearValues();
-        }
-    }
 
 
 </script>
