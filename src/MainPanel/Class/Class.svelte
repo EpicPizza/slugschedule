@@ -872,6 +872,14 @@
         }
     }
 
+    @media screen and (max-width: 1000px) {
+        #instructor {
+            padding: 20px;
+            margin: -10px;
+            margin-top: 25px;
+        }
+    }
+
     @media screen and (max-width: 500px) {
         .associatedClasses {
             grid-template-columns: 1fr;
