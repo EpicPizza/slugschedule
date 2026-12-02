@@ -394,8 +394,11 @@
         width: 100%;
         max-height: 600px;
         position: relative;
+        container-type: inline-size;
+        container-name: enrollment-chart;
     }
     .enrollment .chart {
+        position: relative;
         background-color: #0000002d;
         border-radius: 4px 4px 8px 8px;
         padding: 8px 20px 0px 20px;
@@ -431,20 +434,27 @@
         font-size: 2em;
     }
     .chartViews {
-        margin-left: auto;
         position: absolute;
         right: 16px;
-        top: 12px;
+        top: 10px;
         z-index: 20;
+        max-width: calc(100% - 310px);
+        display: flex;
+        flex-direction: row;
+        gap: 3px;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: thin;
     }
     .chartViews button {
         font-size: 10px;
+        padding: 5px 10px;
         border-radius: 4px;
         background-color: var(--gray-900);
-        border-color: var(--gray-800);
-        border-width: 2px;
-        margin-left: -1px;
+        border: 2px solid var(--gray-800);
         font-weight: 900;
+        color: white;
+        flex-shrink: 0;
     }
     .chartViews .left {
         border-radius: 8px 4px 4px 8px;
@@ -456,6 +466,25 @@
         background-color: var(--gray-300);
         color: black;
         border-color: var(--gray-400);
+    }
+    .chartViews::-webkit-scrollbar {
+        height: 4px;
+    }
+    .chartViews::-webkit-scrollbar-thumb {
+        background-color: transparent;
+        border-radius: 2px;
+        transition: background-color 0.2s ease-in-out;
+    }
+    .chartViews:hover::-webkit-scrollbar-thumb {
+        background-color: var(--gray-400);
+    }
+    @container enrollment-chart (max-width: 540px) {
+        .chartViews {
+            position: static;
+            max-width: 100%;
+            justify-content: flex-end;
+            margin: 2px 0 4px 0;
+        }
     }
     h2.trend {
         display: flex;

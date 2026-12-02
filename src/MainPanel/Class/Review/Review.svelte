@@ -48,9 +48,9 @@
 
 <style>
     .review {
-        border: 2px solid #777;
-        padding: 10px;
-        padding-left: 0;
+        background-color: var(--gray-800);
+        padding: 15px;
+        padding-left: 5px;
         margin-bottom: 20px;
         border-radius: 10px;
 
@@ -108,7 +108,7 @@
     .tag {
         padding: 5px;
         border-radius: 5px;
-        background-color: #777;
+        background-color: var(--gray-600);
         text-transform: uppercase;
     }
 </style>

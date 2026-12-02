@@ -88,6 +88,9 @@
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
+            legend: {
+                align: 'start'
+            },
             tooltip: {
                 mode: 'index',
                 intersect: false
@@ -99,7 +102,7 @@
         },
         layout: {
             padding: {
-                bottom: 50
+                bottom: 0
             }
         },
         scales: {
@@ -239,13 +242,14 @@
 <div class="gradeDistribution">
     {#if data}
         {#if isNaN(averageGPA)}
-            <p>We don't have insights for this course.</p>
+            <div class="emptyState">We don't have insights for this course.</div>
         {:else}
             <div class="insights">
                 <h2>{item.code.split(" - ")[0]} with {item.instructor.name.split(",")[0]} {term === null ? "might be" : "in " + prettyTerm(term) + " was"} <span class={difficulty}>{difficulty}</span></h2>
-                <span style="flex-grow: 1" />
-                <span class="gpaText">GPA average:</span>
-                <b>{averageGPA.toFixed(2)} ({gradeFromGPA(averageGPA)})</b>
+                <div class="gpa">
+                    <span class="gpaText">GPA average:</span>
+                    <b>{averageGPA.toFixed(2)} ({gradeFromGPA(averageGPA)})</b>
+                </div>
             </div>
             <div class="chart">
                 <div class="chartViews">
@@ -258,11 +262,28 @@
                         <button class="active">{prettyTerm(item.gradeDistributions[0].term)}</button>
                     {/if}
                 </div>
-                <Bar {data} options={options} />
+                <div class="chartInner">
+                    <Bar
+                        {data}
+                        options={options}
+                        plugins={[
+                            {
+                                id: 'legendMargin',
+                                beforeInit: chart => {
+                                    const fit = chart.legend.fit;
+                                    chart.legend.fit = function () {
+                                        fit.call(this);
+                                        this.height += 12;
+                                    };
+                                }
+                            }
+                        ]}
+                    />
+                </div>
             </div>
         {/if}
     {:else}
-        <p>Loading...</p>
+        <div class="emptyState">Loading...</div>
     {/if}
 </div>
 
@@ -271,12 +292,24 @@
         width: 100%;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 4px;
         overflow: hidden;
     }
+    .emptyState {
+        background-color: #0000002d;
+        padding: 16px 20px;
+        border-radius: 8px;
+    }
     .gradeDistribution .chart {
+        position: relative;
         width: 100%;
-        max-height: 300px;
+        box-sizing: border-box;
+        background-color: #0000002d;
+        border-radius: 4px 4px 8px 8px;
+        padding: 8px 20px 12px 20px;
+    }
+    .gradeDistribution .chartInner {
+        height: 280px;
     }
     :global(.gradeDistribution canvas) {
         position: relative;
@@ -284,21 +317,33 @@
         max-width: 100% !important;
     }
     .insights {
-        background-color: #555;
-        padding: 10px;
-        border-radius: 10px;
+        background-color: #0000002d;
+        padding: 14px 20px;
+        border-radius: 8px 8px 4px 4px;
         display: flex;
         flex-direction: row;
         align-items: center;
-        gap: 5px;
+        gap: 10px;
     }
     h2 {
         margin: 0;
+        font-size: 1.35em;
+        font-weight: 800;
         line-height: 1.25em;
+        color: white;
+    }
+    .insights .gpa {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        margin-left: auto;
+        flex-shrink: 0;
     }
     .insights b {
-        font-size: 24px;
+        font-size: 1.4em;
+        font-weight: 800;
         white-space: nowrap;
+        color: white;
     }
     .breeze {
         color: #00E676;
@@ -316,42 +361,51 @@
         color: #FF5252;
     }
     .chartViews {
-        width: 100%;
+        position: absolute;
+        right: 16px;
+        top: 10px;
+        z-index: 20;
+        max-width: calc(100% - 200px);
+        display: flex;
+        flex-direction: row;
+        gap: 3px;
         overflow-x: auto;
         white-space: nowrap;
     }
     .chartViews button {
+        font-size: 10px;
         padding: 5px 10px;
-        margin-right: 5px;
+        border-radius: 4px;
+        background-color: var(--gray-900);
+        border: 2px solid var(--gray-800);
+        font-weight: 900;
+        color: white;
+        flex-shrink: 0;
+    }
+    .chartViews button:first-child {
+        border-radius: 8px 4px 4px 8px;
+    }
+    .chartViews button:last-child {
+        border-radius: 4px 8px 8px 4px;
+    }
+    .chartViews button:only-child {
+        border-radius: 8px;
     }
     .chartViews button.active {
-        background-color: var(--primary);
+        background-color: var(--gray-300);
         color: black;
+        border-color: var(--gray-400);
     }
 
-    @media screen and (max-width: 800px) {
+    @container main-panel (max-width: 550px) {
         .gpaText {
             display: none;
         }
         .insights b {
-            background-color: #333;
-            max-width: 4ch;
-            text-align: center;
-            white-space: wrap;
-            padding: 5px;
-            border-radius: 5px;
-        }
-    }
-    @media screen and (min-width: 1400px) {
-        .chartViews {
-            max-width: calc(100vw - 950px);
-        }
-        .chartViews::-webkit-scrollbar-thumb {
-            background-color: transparent;
-            transition: background-color 0.2s ease-in-out;
-        }
-        .chartViews:hover::-webkit-scrollbar-thumb {
-            background-color: #eee;
+            background-color: var(--gray-900);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 1.1em;
         }
     }
 </style>

@@ -56,9 +56,15 @@
                     <div style="{showRatings ? "margin-bottom: -2px; margin-top: -2px;" : ""}" class="instructor"> 
                         <span class="classTitle">
                             {#if oneProfessor}
-                                <span class="dayAndTime">
-                                    <DateChecker background={false} icon={false} number={item.number} meetingInfos={item.meetingInfos} />
-                                </span>
+                                {#if item.meetingInfos.some(x => x.dayAndTime && x.dayAndTime !== "Cancelled")}
+                                    <span class="dayAndTime">
+                                        <DateChecker background={false} icon={false} number={item.number} meetingInfos={item.meetingInfos} />
+                                    </span>
+                                {:else if item.meetingInfos.some(x => x.location == "Online" || x.location == "Remote Instruction")}
+                                    {item.details.instructionMode}
+                                {:else}
+                                    ___
+                                {/if}
                             {:else if item.instructor.name && item.instructor.name !== "N/A"}
                                 {item.instructor.name}
                             {:else}

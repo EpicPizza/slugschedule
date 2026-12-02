@@ -16,6 +16,7 @@
     import TrendingUp from "svelte-material-icons/TrendingUp.svelte";
     import TrendingDown from "svelte-material-icons/TrendingDown.svelte";
     import ChartBox from "svelte-material-icons/ChartBox.svelte";
+    import Poll from "svelte-material-icons/Poll.svelte";
     import Information from 'svelte-material-icons/Information.svelte'
     import VectorCombine from 'svelte-material-icons/VectorCombine.svelte'
 
@@ -283,17 +284,19 @@
             {#if item.details.generalEducation[0]}
                 <div class="aboutFact" title="Fulfills GE requirements">
                     <ClipboardCheck />
-                    {item.details.generalEducation.join(", ")}
+                    {item.details.generalEducation.join(" ")}
                 </div>
             {/if}
             <div class="aboutFact">
                 <School />
                 {item.details.undergraduate ? "Undergraduate" : "Graduate"}
             </div>
-            <div class="aboutFact">
-                <ClipboardAccountOutline />
-                {item.details.grading}
-            </div>
+            {#if item.details.grading != "Student Option"}
+                <div class="aboutFact">
+                    <ClipboardAccountOutline />
+                    {item.details.grading}
+                </div>
+            {/if}
         </div>
         <div class="section bottom">
             <RichText class="description" content={item.description} />
@@ -343,7 +346,12 @@
         {/if}
         <Enrollment bind:enrolledInLastDay number={item.number} availability={item.availability} {lastUpdate} />
         {#if item.gradeDistributions.length}
-            <h3>Grade distribution</h3>
+            <div class="sectionTitle">
+                <div class="icon">
+                    <Poll />
+                </div>
+                <p class="text">Grade Distribution</p>
+            </div>
             <GradeDistribution item={item} />
         {/if}
     </div>
@@ -400,25 +408,62 @@
     </aside>
 </div>
 <div id="instructor" class="">
-    {#if item.instructor.reviews && item.instructor.reviews.length > 0}
-        <h3>Here's what people are saying</h3>
-        {#if item.instructor.reviews.filter(r => r.related).length}
-            {#each item.instructor.reviews.filter(r => r.related) as review}
-                <Review review={review} />
-            {/each}
-        {/if}
-        {#if item.instructor.reviews.filter(r => !r.related).length}
-            {#if item.instructor.reviews.filter(r => r.related).length}
-                <h3>Other reviews</h3>
+    <header>
+        <div class="name">
+        <h3>Instructor</h3>
+        <h1>{item.instructor.name.replace(",", ", ") || "Unknown"}</h1>
+        <span>
+            {#if typeof item.instructor.numRatings !== "number"}
+                RateMyProfessors score not available
+            {:else}
+                {item.instructor.numRatings} ratings
             {/if}
-            {#each item.instructor.reviews.filter(r => !r.related) as review}
-                <Review review={review} />
-            {/each}
+        </span>
+        </div>
+        {#if item.instructor.id && item.instructor.id !== "-1"}
+            <div class="donuts">
+                <DonutChart
+                    color={rmpScoreColor(item.instructor.avgRating)}
+                    number={item.instructor.avgRating}
+                    of={5}
+                    label="QUALITY"
+                />
+                <DonutChart
+                    color="white"
+                    number={item.instructor.avgDifficulty}
+                    of={5}
+                    label="DIFFICULTY"
+                />
+                <DonutChart
+                    color={rmpScoreColor(item.instructor.wouldTakeAgainPercent / 20)}
+                    number={item.instructor.wouldTakeAgainPercent}
+                    of={100}
+                    type="percent"
+                    label="WOULD TAKE AGAIN"
+                />
+            </div>
         {/if}
-        <a href="https://www.ratemyprofessors.com/professor/{item.instructor.id}" target="_blank" rel="noopener noreferrer">
-            See more on RateMyProfessors
-        </a>
-    {/if}
+    </header>
+    <div>
+        {#if item.instructor.reviews && item.instructor.reviews.length > 0}
+            {#if item.instructor.reviews.filter(r => r.related).length}
+                {#each item.instructor.reviews.filter(r => r.related) as review}
+                    <Review review={review} />
+                {/each}
+            {/if}
+            {#if item.instructor.reviews.filter(r => !r.related).length}
+                {#if item.instructor.reviews.filter(r => r.related).length}
+                    <h3>Other reviews</h3>
+                {/if}
+                {#each item.instructor.reviews.filter(r => !r.related) as review}
+                    <Review review={review} />
+                {/each}
+            {/if}
+            <a href="https://www.ratemyprofessors.com/professor/{item.instructor.id}" target="_blank" rel="noopener noreferrer">
+                See more on RateMyProfessors
+            </a>
+        {/if}
+    </div>
 </div>
 <header class="mobileHeader">
     <button class="roundBtn" on:click={() => $focusedClass = null}>
@@ -697,7 +742,6 @@
         border-top-right-radius: 4px;
         border-bottom-right-radius: 8px !important;
         border-bottom-left-radius: 8px !important;
-        width: calc(100% - 20px);
     }
     a {
         width: 100%;
@@ -720,6 +764,9 @@
         border-radius: 4px;
         margin-bottom: 3px;
     }
+    .fact.bottom {
+        width: calc(100% - 20px);
+    }
     .quickAbout {
         margin-bottom: 3px;
         padding-top: 18px;
@@ -733,6 +780,34 @@
         align-items: center;
         gap: 4px;
         display: flex;
+    }
+    #instructor {
+        background-color: var(--gray-700);
+        border-radius: 16px 16px 0px 0px;
+        padding: 20px;
+        margin: -14px;
+        margin-top: 25px;
+    }
+    #instructor header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 25px;
+        margin-top: 5px;
+    }
+    #instructor .donuts {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin-left: auto;
+        gap: 8px;
+    }
+    #instructor h3 {
+        margin-top: 0px;
     }
     :global(.aboutFact svg) {
         font-size: 24px;
@@ -781,15 +856,19 @@
         .fact {
             display: inline-flex;
         }
-        .instructor header .name {
+        #instructor header .name {
             text-align: center !important;
             margin-bottom: 10px;
         }
         .name h3 {
             margin: 0;
         }
-        .instructor header {
+        #instructor header {
             flex-direction: column;
+        }
+        #instructor .donuts {
+            margin-left: 0;
+            justify-content: center;
         }
     }
 

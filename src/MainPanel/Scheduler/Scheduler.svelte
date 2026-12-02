@@ -276,6 +276,7 @@
             margin: 20px;
             margin-bottom: 80px;
             width: calc(100% - 40px);
+            transform: translateY(-10px);
         }
         .times {
             background-color: #444;

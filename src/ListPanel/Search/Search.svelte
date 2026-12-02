@@ -124,7 +124,7 @@
                     <FilterMultiple size="1.5em" />
                 </button>
             {:else}
-                <button style="margin-left: 10px;" on:click={(e) => {focused = true; tags = true; e.stopPropagation()}} on:keypress={(e) => {focused = true; tags = true; e.stopPropagation()}}>
+                <button class="filter" on:click={(e) => { if(!focused || !tags) { focused = true; tags = true; } else { unfocus(e); } e.stopPropagation()}} on:keypress={(e) => {focused = true; tags = true; e.stopPropagation()}}>
                     <FilterMultipleOutline size="1.5em" />
                 </button>
             {/if}
@@ -309,6 +309,11 @@
         align-items: center;
         gap: 3px;
         font-weight: bold;
+    }
+    .filter {
+        margin: -10px !important; 
+        padding: 10px !important;
+        margin-left: 0px !important;
     }
     @media screen and (max-width: 1000px) {
         .searchOuter.focused {
