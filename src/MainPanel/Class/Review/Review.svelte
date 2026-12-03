@@ -46,7 +46,7 @@
     </div>
 </div>
 
-<style>
+<style lang=postcss>
     .review {
         background-color: var(--gray-800);
         padding: 15px;
@@ -56,59 +56,68 @@
 
         display: flex;
         flex-direction: row;
+
+        aside {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            
+            .quality, .difficulty {
+                position: relative;
+                font-size: 20px;
+                font-weight: bold;
+                color: black;
+                text-align: center;
+                margin: 0 10px;
+                width: 50px;
+                border-radius: 5px;
+            }
+        }
+
+        .body {
+            width: calc(100% - 70px);
+            flex-shrink: 1;
+            flex-grow: 1;
+
+            header {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                margin-right: 10px;
+            }
+
+            h3 {
+                margin: 12px 0;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+
+            p {
+                overflow-wrap: break-word;
+                margin: 0;
+            }
+
+            .tags {
+                margin-top: 10px;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 10px;
+
+                .tag {
+                    padding: 5px;
+                    border-radius: 5px;
+                    background-color: var(--gray-600);
+                    text-transform: uppercase;
+                }
+            }
+        }
     }
-    .body {
-        width: calc(100% - 70px);
-        flex-shrink: 1;
-        flex-grow: 1;
-    }
-    p {
-        overflow-wrap: break-word;
-        margin: 0;
-    }
-    h3 {
-        margin: 12px 0;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-    }
-    aside {
-        flex-shrink: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-    aside .quality, aside .difficulty {
-        position: relative;
-        font-size: 20px;
-        font-weight: bold;
-        color: black;
-        text-align: center;
-        margin: 0 10px;
-        width: 50px;
-        border-radius: 5px;
-    }
+
     :global(.quality svg, .difficulty svg) {
         font-size: 30px;
-    }
-    .review header {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        margin-right: 10px;
-    }
-    .tags {
-        margin-top: 10px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-         gap: 10px;
-    }
-    .tag {
-        padding: 5px;
-        border-radius: 5px;
-        background-color: var(--gray-600);
-        text-transform: uppercase;
     }
 </style>
