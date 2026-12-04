@@ -247,7 +247,7 @@
             <div class="insights">
                 <h2>{item.code.split(" - ")[0]} with {item.instructor.name.split(",")[0]} {term === null ? "might be" : "in " + prettyTerm(term) + " was"} <span class={difficulty}>{difficulty}</span></h2>
                 <div class="gpa">
-                    <span class="gpaText">GPA average:</span>
+                    <span class="gpaText">GPA avg</span>
                     <b>{averageGPA.toFixed(2)} ({gradeFromGPA(averageGPA)})</b>
                 </div>
             </div>
@@ -334,10 +334,15 @@
     }
     .insights .gpa {
         display: flex;
+        flex-direction: column;
         align-items: baseline;
-        gap: 6px;
+        gap: 0px;
         margin-left: auto;
         flex-shrink: 0;
+    }
+    .gpaText {
+        margin-bottom: -5px;
+        font-size: 0.8em;
     }
     .insights b {
         font-size: 1.4em;

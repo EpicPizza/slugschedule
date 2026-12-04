@@ -41,7 +41,7 @@
         </div>
     {/if}
     <div style="position: relative;">
-        <div style="{oneProfessor ? "border-radius: 4px 4px 8px 8px;" : ""}" class="widgetRow main" >
+        <div style="{oneProfessor ? "border-radius: 4px 4px 8px 8px;" : ""}" class="widgetRow" >
             {#each items as item, i}
                 {@const showRatings = oneProfessor == false && item.instructor.id && item.instructor.id !== "-1" && item.instructor.numRatings > 0}
                 <button 
@@ -172,19 +172,13 @@
         max-width: 100%;
         white-space: nowrap;
     }
-    .main {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-    .reduced {
-        display: flex;
-        flex-wrap: wrap;
-    }
     .widgetRow {
         gap: 3px;
         margin-top: 10px;
         overflow: hidden;
         border-radius: 8px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
     }
     .sectionWidget {
         text-align: left;
@@ -219,12 +213,6 @@
         font-weight: 800;
         color: white !important;
     }
-    .reduced .details {
-        width: calc(100% - 14.5px);
-    }
-    .main .details {
-        width: calc(50% - 16.5px);
-    }
     .details {
         position: absolute;
         padding: 0px 5px 10px 10px;
@@ -232,6 +220,7 @@
         overflow: hidden;
         background-color: rgb(60, 60, 60); /* supposed to #0000002d, but since this can appear over other elements, can't use transparency. */
         transform: translateY(5px) translateX(-11px);
+        width: calc(50% - 16.5px);  
 
         display: flex;
         flex-direction: column;
@@ -269,5 +258,15 @@
     .rmpScore {
         border-radius: 4px;
         width: 25px;
+    }
+
+    @media screen and (max-width: 500px) {
+        .widgetRow {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .details {
+            width: calc(100% - 14.5px);
+        }
     }
 </style>

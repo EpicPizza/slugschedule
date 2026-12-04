@@ -843,6 +843,9 @@
         font-size: 2.5em;
         margin-bottom: 5px;
     }
+    #instructor .name h1 {
+        font-size: 2em;
+    }
     @media screen and (max-width: 1250px) {
         .class {
             flex-direction: column;
@@ -877,12 +880,22 @@
             padding: 20px;
             margin: -10px;
             margin-top: 25px;
+            padding-bottom: 100px;
+            margin-bottom: -162px !important;
         }
     }
 
     @media screen and (max-width: 500px) {
         .associatedClasses {
             grid-template-columns: 1fr;
+        }
+
+        h1 {
+            font-size: 1.8em;
+        }
+
+        .actionRow .text {
+            font-size: 1.2em;
         }
     }
     
