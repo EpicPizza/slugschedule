@@ -70,6 +70,13 @@
         cursor: not-allowed;
         position: relative;
     }
+    a {
+        color: #ffbf00c0;
+    }
+    a:hover {
+        color: #ffbf00;
+        transition: color 0.2s ease-in-out;
+    }
     p {
         margin-top: 5px;
         line-height: 1.75em;

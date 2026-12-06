@@ -713,7 +713,7 @@
         border-radius: 4px;
     }
     .divider {
-        background-color: #6a6969;
+        background-color: var(--gray-500);
         min-width: 2px;
         border-radius: 10px;
         margin: 0px 8px 0px 8px;
@@ -784,8 +784,8 @@
     #instructor {
         background-color: var(--gray-700);
         border-radius: 16px 16px 0px 0px;
-        padding: 20px;
-        margin: -14px;
+        padding: 15px;
+        margin: -15px;
         margin-top: 25px;
     }
     #instructor header {
@@ -797,6 +797,7 @@
         gap: 16px;
         margin-bottom: 25px;
         margin-top: 5px;
+        padding: 0px 7.5px 0px 7.5px;
     }
     #instructor .donuts {
         display: flex;
@@ -877,7 +878,7 @@
 
     @media screen and (max-width: 1000px) {
         #instructor {
-            padding: 20px;
+            padding: 10px;
             margin: -10px;
             margin-top: 25px;
             padding-bottom: 100px;
