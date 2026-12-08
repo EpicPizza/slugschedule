@@ -484,8 +484,8 @@
         display: flex;
         flex-direction: row;
         gap: 7px;
-        overflow: hidden;
         position: relative;
+        align-items: stretch;
     }
     .classInfo {
         width: 100%;
@@ -699,7 +699,6 @@
         align-items: stretch;
         gap: 3px;
     }
-
     aside {
         position: sticky;
         top: 0px;
