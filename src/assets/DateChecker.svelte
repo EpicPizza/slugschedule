@@ -1,5 +1,8 @@
 <script lang="ts">
     import Clock from "svelte-material-icons/Clock.svelte";
+    import AlarmOff from "svelte-material-icons/AlarmOff.svelte";
+    import Alarm from "svelte-material-icons/Alarm.svelte";
+    import AlarmCheck from "svelte-material-icons/AlarmCheck.svelte";
     import { db, scheduledClasses } from "../mainStore";
     import { MeetingInfos } from "../meetingInfo";
 
@@ -28,17 +31,17 @@
 
 <div style="{background ? "" : "background: none;"}" class="fact {compressed ? "compressed" : ""} {conflict === true ? "red" : (conflict === "close" ? "orange" : "green")} {lightMode ? "light" : ""}">
     {#if conflict === true}
-        {#if icon} <Clock /> {/if}
+        {#if icon} <AlarmOff /> {/if}
         <span title="This time conflicts with one or more classes in your schedule.">
             {meetingInfos.map(x => x.dayAndTime).join(", ")}
         </span>
     {:else if conflict === "close"}
-        {#if icon} <Clock /> {/if}
+        {#if icon} <Alarm /> {/if}
         <span title="This time is close to another class on your schedule (<30 min). You may have trouble commuting.">
             {meetingInfos.map(x => x.dayAndTime).join(", ")}
         </span>
     {:else if (!onlyShowConflict)}
-        {#if icon} <Clock /> {/if}
+        {#if icon} <AlarmCheck /> {/if}
         <span>
             {meetingInfos.map(x => x.dayAndTime).join(", ")}
         </span>
