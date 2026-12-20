@@ -71,79 +71,82 @@
     {/if}
 </div>
 
-<style>
+<style lang="postcss">
     .prerequisites {
         position: relative;
-    }
 
-    .sectionTitle button {
-        background: none !important;
-        border: none !important;
-        margin: 0;
-        padding: 0;
-        text-decoration: underline;
-        color: inherit;
-        margin-left: auto;
-        font-size: 12px;
-        opacity: 0.8;
-    }
+        p {
+            margin-top: 5px;
+            line-height: 1.75em;
+            white-space: pre-line;
+        }
 
-    .originalPrereqs {
-        border-radius: 8px !important;
-    }
+        .sectionTitle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 16px;
+            margin-bottom: 4px;
 
-    .expandedAlert {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 8px 4px 4px 8px;
-        background-color: #ffc171 !important;
-        color: black;
-        border-radius: 8px;
-        margin-top: 24px;
-    }
+            .icon {
+                display: flex;
+                align-items: center;
+                font-size: 18px;
+            }
 
-    .expandedAlert button {
-        background: none !important;
-        border: none !important;
-        margin: 0;
-        padding: 0;
-        text-decoration: underline;
-        color: inherit;
-        font-weight: 800;
-    }
+            .text {
+                margin: 0px;
+                font-size: 16px;
+                font-weight: 600;
+            }
 
-    .expandedAlert p {
-        margin: 0;
-        line-height: 1.5em;
-    }
+            button {
+                background: none !important;
+                border: none !important;
+                margin: 0;
+                padding: 0;
+                text-decoration: underline;
+                color: inherit;
+                margin-left: auto;
+                font-size: 12px;
+                opacity: 0.8;
+            }
+        }
 
-    p {
-        margin-top: 5px;
-        line-height: 1.75em;
-        white-space: pre-line;
-    }
+        .originalPrereqs {
+            border-radius: 8px !important;
+        }
 
-    .sectionTitle {
-        display: flex; 
-        align-items: center;
-        gap: 4px;
-        margin-top: 16px;
-        margin-bottom: 4px;
-    }
-    .sectionTitle .icon {
-        display: flex;
-        align-items: center;
-        font-size: 18px
-    }
-    .sectionTitle .text {
-        margin: 0px;
-        font-size: 16px;
-        font-weight: 600;
-    }
-    .section {
-        background-color: #0000002d;
-        padding: 16px 20px 16px 20px;
-        border-radius: 8px;
+        .expandedAlert {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 4px 4px 8px;
+            background-color: #ffc171 !important;
+            color: black;
+            border-radius: 8px;
+            margin-top: 24px;
+
+            button {
+                background: none !important;
+                border: none !important;
+                margin: 0;
+                padding: 0;
+                text-decoration: underline;
+                color: inherit;
+                font-weight: 800;
+            }
+
+            p {
+                margin: 0;
+                line-height: 1.5em;
+            }
+        }
+
+        .section {
+            background-color: #0000002d;
+            padding: 16px 20px 16px 20px;
+            border-radius: 8px;
+        }
     }
 </style>

@@ -46,7 +46,7 @@
     </div>
 </div>
 
-<style lang=postcss>
+<style lang="postcss">
     .review {
         background-color: var(--gray-800);
         padding: 15px;
@@ -62,7 +62,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            
+
             .quality, .difficulty {
                 position: relative;
                 font-size: 20px;
@@ -85,14 +85,14 @@
                 flex-direction: row;
                 justify-content: space-between;
                 margin-right: 10px;
-            }
 
-            h3 {
-                margin: 12px 0;
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                gap: 10px;
+                h3 {
+                    margin: 12px 0;
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 10px;
+                }
             }
 
             p {

@@ -95,12 +95,28 @@
     </div>
 {/if}
 
-<style>
+<style lang="postcss">
     .and {
         display: flex;
         flex-direction: column;
         gap: 3px;
         align-items: stretch;
+
+        .andNode {
+            background-color: #0000002d;
+            border-radius: 4px;
+            padding: 16px 20px 16px 20px;
+
+            &.top {
+                border-top-left-radius: 8px;
+                border-top-right-radius: 8px;
+            }
+
+            &.bottom {
+                border-bottom-right-radius: 8px;
+                border-bottom-left-radius: 8px;
+            }
+        }
     }
 
     .orDivider {
@@ -108,17 +124,17 @@
         align-items: center;
         margin-top: 3px;
         margin-bottom: 3px;
-    }
 
-    .orDivider .text {
-        padding: 0px 5px 0px 5px;
-    }
-    
-    .orDivider .border {
-        border-top-width: 2px;
-        border-top-style: dotted;
-        border-top-color: #626262;
-        width: 100%;
+        .text {
+            padding: 0px 5px 0px 5px;
+        }
+
+        .border {
+            border-top-width: 2px;
+            border-top-style: dotted;
+            border-top-color: #626262;
+            width: 100%;
+        }
     }
 
     .deadLink {
@@ -126,21 +142,5 @@
         color: #aaa;
         cursor: not-allowed;
         position: relative;
-    }
-
-    .andNode {
-        background-color: #0000002d;
-        border-radius: 4px;
-        padding: 16px 20px 16px 20px;
-    }
-
-    .top {
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-    }
-
-    .bottom {
-        border-bottom-right-radius: 8px;
-        border-bottom-left-radius: 8px;
     }
 </style>

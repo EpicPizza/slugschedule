@@ -65,7 +65,7 @@
     -->
 </div>
 
-<style>
+<style lang="postcss">
     .topRow {
         position: relative;
         flex-shrink: 0;
@@ -77,26 +77,83 @@
         padding: 10px;
         padding-left: 15px;
         padding-bottom: 5px;
+
+        @media screen and (max-width: 1000px) {
+            height: 40px;
+        }
+
+        .title {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: start;
+            width: 100%;
+
+            @media screen and (max-width: 1000px) {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            button {
+                background-color: transparent;
+                border: none;
+                padding: 0px !important;
+                margin: 0px !important;
+                font-size: 1rem;
+
+                h2 {
+                    margin: 0px;
+                    font-size: 1.4em;
+                    margin-bottom: 0px;
+
+                    @media screen and (max-width: 1000px) {
+                        font-size: 1.2em;
+                        padding-bottom: 3px;
+                    }
+                }
+            }
+
+            .term {
+                background-color: transparent;
+                color: unset;
+                border: none;
+                font-weight: unset;
+                font-size: unset;
+                padding: 0px;
+
+                &:focus:not(:focus-visible) {
+                    outline: none;
+                }
+
+                &:hover, &.active, &:focus-visible {
+                    font-weight: 600;
+                    text-shadow: #444;
+                }
+            }
+        }
+
+        .logo {
+            padding: 0px;
+            background-color: transparent !important;
+            border-width: 0;
+            transition: filter 0.1s ease-in-out, transform 0.1s ease-in-out;
+            outline: none;
+
+            &:hover, &:focus-visible {
+                filter: hue-rotate(-55deg);
+                transform: scale(1.1);
+            }
+
+            img {
+                width: 60px;
+
+                @media screen and (max-width: 1000px) {
+                    width: 30px;
+                }
+            }
+        }
     }
-    .title {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        align-items: start;
-        width: 100%;
-    }
-    .title > button > h2 {
-        margin: 0px;
-        font-size: 1.4em;
-        margin-bottom: 0px;
-    }
-    .title > button {
-        background-color: transparent;
-        border: none;
-        padding: 0px !important;
-        margin: 0px !important;
-        font-size: 1rem;
-    }
+
     .tabRow {
         width: 390px;
         flex-shrink: 0;
@@ -107,119 +164,61 @@
         background-color: var(--gray-950);
         padding: 0px 5px 0px 5px;
         border-bottom: 2px solid var(--gray-600);
-    }
-    .tabRow > *:not(.indicator):not(.term):not(span) {
-        border-radius: 10px;
-        width: 62px;
-        height: 62px;
-        overflow: hidden;
-        background-color: var(--gray-600);
-        user-select: none;
-        cursor: pointer;
-    }
-    .iconBtn {
-        padding: 0px !important;
-        width: 100% !important;
-        padding: 0px !important;
-        height: 100% !important;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px 10px 0px 0px !important;
-        background-color: var(--gray-950) !important;
-        border: #00000000 solid 2px;
-        color: #ddd;
-        
-        transition: border-color 0.1s ease-in-out, transform 0.1s ease-in-out, border-radius 0.1s ease-in-out, color 0.1s ease-in-out;
-    }
-    .iconBtn:hover {
-        background-color: var(--gray-800) !important;
-        transition: background-color 0.1s ease-in-out, transform 0.1s ease-in-out, border-radius 0.1s ease-in-out, color 0.1s ease-in-out;
-    }
-    .iconBtn > div {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        font-size: 0.9em;
-    }
-    .logo {
-        padding: 0px;
-        background-color: transparent !important;
-        border-width: 0;
-        transition: filter 0.1s ease-in-out, transform 0.1s ease-in-out;
-        outline: none;
-    }
-    .logo:hover, .logo:focus-visible {
-        filter: hue-rotate(-55deg);
-        transform: scale(1.1);
-    }
-    .iconBtn > div > span {
-        font-size: 0.9em;
-        font-weight: 800;
-        padding-right: 2px;
-    }
-    .iconBtn:focus:not(:focus-visible) {
-        outline: none;
-    }
-    .iconBtn:focus-visible {
-        outline: 2px solid var(--primary);
-    }
-    .iconBtn.active {
-        color: var(--primary);
-        background-color: var(--gray-800) !important;
-        border: var(--gray-600) solid 2px;
-        border-bottom: #00000000 solid 2px;
-        transform: translateY(2px);
-    }
-    .term {
-        background-color: transparent;
-        color: unset;
-        border: none;
-        font-weight: unset;
-        font-size: unset;
-        padding: 0px;
-    }
-    .logo > img {
-        width: 60px;
-    }
-    .term:focus:not(:focus-visible) {
-        outline: none;
-    }
-    .term:hover, .term.active, .term:focus-visible {
-        font-weight: 600;
-        text-shadow:#444;
-    }
 
-    .grower:not(.mobile) {
-        flex-grow: 1;
-    }
-
-    @media screen and (max-width: 1000px) {
-        .tabRow {
+        @media screen and (max-width: 1000px) {
             width: calc(100% - 10px);
         }
 
-        .topRow {
-            height: 40px;
-        }
-
-        .logo > img {
-            width: 30px;
-        }
-
-        .title > button > h2 {
-            font-size: 1.2em;
-            padding-bottom: 3px;
-        }
-
-        .title {
+        .iconBtn {
+            padding: 0px !important;
+            width: 100% !important;
+            height: 100% !important;
             display: flex;
-            justify-content: space-between;
-            flex-direction: row;
-            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px 10px 0px 0px !important;
+            background-color: var(--gray-950) !important;
+            border: #00000000 solid 2px;
+            color: var(--gray-100);
+
+            transition: border-color 0.1s ease-in-out, transform 0.1s ease-in-out, border-radius 0.1s ease-in-out, color 0.1s ease-in-out;
+
+            &:hover {
+                background-color: var(--gray-800) !important;
+                transition: background-color 0.1s ease-in-out, transform 0.1s ease-in-out, border-radius 0.1s ease-in-out, color 0.1s ease-in-out;
+            }
+
+            div {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                font-size: 0.9em;
+
+                span {
+                    font-size: 0.9em;
+                    font-weight: 800;
+                    padding-right: 2px;
+                }
+            }
+
+            &:focus:not(:focus-visible) {
+                outline: none;
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--primary);
+            }
+
+            &.active {
+                color: var(--primary);
+                background-color: var(--gray-800) !important;
+                border: var(--gray-600) solid 2px;
+                border-bottom: #00000000 solid 2px;
+                transform: translateY(2px);
+            }
         }
     }
 </style>

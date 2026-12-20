@@ -287,130 +287,151 @@
     {/if}
 </div>
 
-<style>
+<style lang="postcss">
     .gradeDistribution {
         width: 100%;
         display: flex;
         flex-direction: column;
         gap: 4px;
         overflow: hidden;
+
+        .emptyState {
+            background-color: #0000002d;
+            padding: 16px 20px;
+            border-radius: 8px;
+        }
+
+        .insights {
+            background-color: #0000002d;
+            padding: 14px 20px;
+            border-radius: 8px 8px 4px 4px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+
+            h2 {
+                margin: 0;
+                font-size: 1.35em;
+                font-weight: 800;
+                line-height: 1.25em;
+                color: white;
+
+                .breeze {
+                    color: #00E676;
+                }
+
+                .easy {
+                    color: #C6FF00;
+                }
+
+                .fine {
+                    color: var(--primary);
+                }
+
+                .hard {
+                    color: #FF6E40;
+                }
+
+                .challenging {
+                    color: #FF5252;
+                }
+            }
+
+            .gpa {
+                display: flex;
+                flex-direction: column;
+                align-items: baseline;
+                gap: 0px;
+                margin-left: auto;
+                flex-shrink: 0;
+
+                .gpaText {
+                    margin-bottom: -5px;
+                    font-size: 0.8em;
+                }
+
+                b {
+                    font-size: 1.4em;
+                    font-weight: 800;
+                    white-space: nowrap;
+                    color: white;
+                }
+
+                @container main-panel (max-width: 550px) {
+                    .gpaText {
+                        display: none;
+                    }
+
+                    b {
+                        background-color: var(--gray-900);
+                        padding: 4px 8px;
+                        border-radius: 6px;
+                        font-size: 1.1em;
+                    }
+                }
+            }
+        }
+
+        .chart {
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: #0000002d;
+            border-radius: 4px 4px 8px 8px;
+            padding: 8px 20px 12px 20px;
+
+            .chartViews {
+                position: absolute;
+                right: 16px;
+                top: 10px;
+                z-index: 20;
+                max-width: calc(100% - 200px);
+                display: flex;
+                flex-direction: row;
+                gap: 3px;
+                overflow-x: auto;
+                white-space: nowrap;
+
+                button {
+                    font-size: 10px;
+                    padding: 5px 10px;
+                    border-radius: 4px;
+                    background-color: var(--gray-900);
+                    border: 2px solid var(--gray-800);
+                    font-weight: 900;
+                    color: white;
+                    flex-shrink: 0;
+
+                    &:first-child {
+                        border-radius: 8px 4px 4px 8px;
+                    }
+
+                    &:last-child {
+                        border-radius: 4px 8px 8px 4px;
+                    }
+
+                    &:only-child {
+                        border-radius: 8px;
+                    }
+
+                    &.active {
+                        background-color: var(--gray-300);
+                        color: black;
+                        border-color: var(--gray-400);
+                    }
+                }
+            }
+
+            .chartInner {
+                height: 280px;
+            }
+        }
     }
-    .emptyState {
-        background-color: #0000002d;
-        padding: 16px 20px;
-        border-radius: 8px;
-    }
-    .gradeDistribution .chart {
-        position: relative;
-        width: 100%;
-        box-sizing: border-box;
-        background-color: #0000002d;
-        border-radius: 4px 4px 8px 8px;
-        padding: 8px 20px 12px 20px;
-    }
-    .gradeDistribution .chartInner {
-        height: 280px;
-    }
+
     :global(.gradeDistribution canvas) {
         position: relative;
         max-height: 100% !important;
         max-width: 100% !important;
-    }
-    .insights {
-        background-color: #0000002d;
-        padding: 14px 20px;
-        border-radius: 8px 8px 4px 4px;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-    }
-    h2 {
-        margin: 0;
-        font-size: 1.35em;
-        font-weight: 800;
-        line-height: 1.25em;
-        color: white;
-    }
-    .insights .gpa {
-        display: flex;
-        flex-direction: column;
-        align-items: baseline;
-        gap: 0px;
-        margin-left: auto;
-        flex-shrink: 0;
-    }
-    .gpaText {
-        margin-bottom: -5px;
-        font-size: 0.8em;
-    }
-    .insights b {
-        font-size: 1.4em;
-        font-weight: 800;
-        white-space: nowrap;
-        color: white;
-    }
-    .breeze {
-        color: #00E676;
-    }
-    .easy {
-        color: #C6FF00;
-    }
-    .fine {
-        color: var(--primary);
-    }
-    .hard {
-        color: #FF6E40;
-    }
-    .challenging {
-        color: #FF5252;
-    }
-    .chartViews {
-        position: absolute;
-        right: 16px;
-        top: 10px;
-        z-index: 20;
-        max-width: calc(100% - 200px);
-        display: flex;
-        flex-direction: row;
-        gap: 3px;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-    .chartViews button {
-        font-size: 10px;
-        padding: 5px 10px;
-        border-radius: 4px;
-        background-color: var(--gray-900);
-        border: 2px solid var(--gray-800);
-        font-weight: 900;
-        color: white;
-        flex-shrink: 0;
-    }
-    .chartViews button:first-child {
-        border-radius: 8px 4px 4px 8px;
-    }
-    .chartViews button:last-child {
-        border-radius: 4px 8px 8px 4px;
-    }
-    .chartViews button:only-child {
-        border-radius: 8px;
-    }
-    .chartViews button.active {
-        background-color: var(--gray-300);
-        color: black;
-        border-color: var(--gray-400);
-    }
-
-    @container main-panel (max-width: 550px) {
-        .gpaText {
-            display: none;
-        }
-        .insights b {
-            background-color: var(--gray-900);
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 1.1em;
-        }
     }
 </style>

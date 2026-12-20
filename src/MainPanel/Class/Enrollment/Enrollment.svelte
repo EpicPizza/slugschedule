@@ -340,26 +340,29 @@
     </div>
 </div>
 
-<style>
-   .sectionTitle {
-        display: flex; 
+<style lang="postcss">
+    .sectionTitle {
+        display: flex;
         align-items: center;
         gap: 4px;
         margin-top: 16px;
         margin-bottom: 4px;
+
+        .icon {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+        }
+
+        .text {
+            margin: 0px;
+            font-size: 16px;
+            font-weight: 600;
+            background-color: transparent;
+            padding: 0;
+        }
     }
-    .sectionTitle .icon {
-        display: flex;
-        align-items: center;
-        font-size: 18px
-    }
-    .sectionTitle .text {
-        margin: 0px;
-        font-size: 16px;
-        font-weight: 600;
-        background-color: transparent;
-        padding: 0;
-    }
+
     .quickLook {
         background-color: #0000002d;
         border-radius: 8px 8px 4px 4px;
@@ -372,16 +375,39 @@
         flex-direction: row;
         align-items: center;
         gap: 15px;
+
+        .bar {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            border-radius: 5px;
+            overflow: hidden;
+            opacity: 0.15;
+            pointer-events: none;
+
+            .fill {
+                position: absolute;
+                left: 0;
+                top: 0;
+                color: white;
+                height: 100%;
+            }
+        }
+
+        .main {
+            font-size: 1.8em;
+            font-weight: 800;
+            margin: 0px;
+            color: white;
+        }
+
+        .note {
+            font-size: 1.1em;
+        }
     }
-    .quickLook .main {
-        font-size: 1.8em;
-        font-weight: 800;
-        margin: 0px;
-        color: white;
-    }
-    .quickLook .note {
-        font-size: 1.1em;
-    }
+
     .enrollment {
         display: flex;
         gap: 10px;
@@ -393,26 +419,91 @@
         position: relative;
         container-type: inline-size;
         container-name: enrollment-chart;
+
+        .chart {
+            position: relative;
+            background-color: #0000002d;
+            border-radius: 4px 4px 8px 8px;
+            padding: 8px 20px 0px 20px;
+
+            &.small {
+                padding: 8px 0px 0px 0px;
+                background-color: transparent;
+            }
+
+            .chartViews {
+                position: absolute;
+                right: 16px;
+                top: 10px;
+                z-index: 20;
+                max-width: calc(100% - 310px);
+                display: flex;
+                flex-direction: row;
+                gap: 3px;
+                overflow-x: auto;
+                white-space: nowrap;
+                scrollbar-width: thin;
+
+                button {
+                    font-size: 10px;
+                    padding: 5px 10px;
+                    border-radius: 4px;
+                    background-color: var(--gray-900);
+                    border: 2px solid var(--gray-800);
+                    font-weight: 900;
+                    color: white;
+                    flex-shrink: 0;
+
+                    &.left {
+                        border-radius: 8px 4px 4px 8px;
+                    }
+
+                    &.right {
+                        border-radius: 4px 8px 8px 4px;
+                    }
+
+                    &.active {
+                        background-color: var(--gray-300);
+                        color: black;
+                        border-color: var(--gray-400);
+                    }
+                }
+
+                &::-webkit-scrollbar {
+                    height: 4px;
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background-color: transparent;
+                    border-radius: 2px;
+                    transition: background-color 0.2s ease-in-out;
+                }
+
+                &:hover::-webkit-scrollbar-thumb {
+                    background-color: var(--gray-400);
+                }
+
+                @container enrollment-chart (max-width: 540px) {
+                    position: static;
+                    max-width: 100%;
+                    justify-content: flex-end;
+                    margin: 2px 0 4px 0;
+                }
+            }
+
+            .chartInner {
+                height: 300px;
+                margin-bottom: -32px;
+            }
+        }
     }
-    .enrollment .chart {
-        position: relative;
-        background-color: #0000002d;
-        border-radius: 4px 4px 8px 8px;
-        padding: 8px 20px 0px 20px;
-    }
-    .enrollment .chart.small {
-        padding: 8px 0px 0px 0px;
-        background-color: transparent;
-    }
-    .enrollment .chart .chartInner {
-        height: 300px;
-        margin-bottom: -32px;
-    }
+
     :global(.enrollment canvas) {
         position: relative;
         max-width: 100% !important;
         max-height: 300px !important;
     }
+
     .text {
         flex-grow: 1;
         flex-shrink: 0;
@@ -425,73 +516,24 @@
         flex-direction: column;
         justify-content: center;
         position: relative;
-    }
-    .text h1 {
-        margin: 10px;
-        font-size: 2em;
-    }
-    .chartViews {
-        position: absolute;
-        right: 16px;
-        top: 10px;
-        z-index: 20;
-        max-width: calc(100% - 310px);
-        display: flex;
-        flex-direction: row;
-        gap: 3px;
-        overflow-x: auto;
-        white-space: nowrap;
-        scrollbar-width: thin;
-    }
-    .chartViews button {
-        font-size: 10px;
-        padding: 5px 10px;
-        border-radius: 4px;
-        background-color: var(--gray-900);
-        border: 2px solid var(--gray-800);
-        font-weight: 900;
-        color: white;
-        flex-shrink: 0;
-    }
-    .chartViews .left {
-        border-radius: 8px 4px 4px 8px;
-    }
-    .chartViews .right {
-        border-radius: 4px 8px 8px 4px;
-    }
-    .chartViews button.active {
-        background-color: var(--gray-300);
-        color: black;
-        border-color: var(--gray-400);
-    }
-    .chartViews::-webkit-scrollbar {
-        height: 4px;
-    }
-    .chartViews::-webkit-scrollbar-thumb {
-        background-color: transparent;
-        border-radius: 2px;
-        transition: background-color 0.2s ease-in-out;
-    }
-    .chartViews:hover::-webkit-scrollbar-thumb {
-        background-color: var(--gray-400);
-    }
-    @container enrollment-chart (max-width: 540px) {
-        .chartViews {
-            position: static;
-            max-width: 100%;
-            justify-content: flex-end;
-            margin: 2px 0 4px 0;
+
+        h1 {
+            margin: 10px;
+            font-size: 2em;
         }
     }
+
     h2.trend {
         display: flex;
         align-items: center;
         gap: 10px;
     }
+
     .trend > div > span {
         display: block;
         margin: 0;
     }
+
     .updatingLive {
         position: absolute;
         bottom: 10px;
@@ -499,25 +541,8 @@
         color: #ccc;
         font-size: 0.8em;
     }
+
     :global(.note svg) {
         flex-shrink: 0;
-    }
-    .bar {
-        position: absolute;
-        width: 100%;    
-        height: 100%;
-        left: 0;
-        top: 0;
-        border-radius: 5px;
-        overflow: hidden;
-        opacity: 0.15;
-        pointer-events: none;
-    }
-    .fill {
-        position: absolute;
-        left: 0;
-        top: 0;
-        color: white;
-        height: 100%;
     }
 </style>
