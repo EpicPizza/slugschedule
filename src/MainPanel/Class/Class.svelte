@@ -17,7 +17,6 @@
 
     import Enrollment from "./Enrollment/Enrollment.svelte";
     import GradeDistribution from "./GradeDistribution/GradeDistribution.svelte";
-    import Prerequisites from "./Prerequisites/Prerequisites.svelte";
     import SectionTitle from "./SectionTitle.svelte";
     import ClassHeader from "./Header/Header.svelte";
     import About from "./About/About.svelte";
