@@ -5,6 +5,7 @@
     import ClipboardEditOutline from "svelte-material-icons/ClipboardEditOutline.svelte";
     import Poll from "svelte-material-icons/Poll.svelte";
     import VectorCombine from "svelte-material-icons/VectorCombine.svelte";
+    import AsteriskCircleOutline from "svelte-material-icons/AsteriskCircleOutline.svelte";
 
     import { onDestroy, onMount } from "svelte";
     import { type Class, ClassStatus } from "../../DB/DB";
@@ -127,7 +128,12 @@
         {/if}
 
         {#if item.enrollmentRequirements}
-            <Prerequisites content={item.enrollmentRequirements} />
+            <SectionTitle title="Prerequisites">
+                <AsteriskCircleOutline></AsteriskCircleOutline>
+            </SectionTitle>
+            <div class="section">
+                <RichText class="notes" content={item.enrollmentRequirements} />
+            </div>
         {/if}
 
         {#if item.classNotes}
